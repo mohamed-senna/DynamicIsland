@@ -86,6 +86,7 @@ class IslandWindow(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) fitInsetsTypes = 0
             softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
             title = "DynamicIsland"
+            disableMoveAnimation()
         }
         lp = params
 
@@ -127,6 +128,22 @@ class IslandWindow(
         // خانة الرد السريع محتاجة النافذة تقبل الكيبورد
         scope.launch {
             snapshotFlow { ctl.replying }.collect { setFocusable(it) }
+        }
+    }
+
+    /**
+     * The window is centred, so growing it also moves its left edge. By default WindowManager
+     * animates that move, sliding the whole island in from the right while Compose is expanding it.
+     */
+    private fun WindowManager.LayoutParams.disableMoveAnimation() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            setCanPlayMoveAnimation(false)
+        } else {
+            // No public API before Android 14: PRIVATE_FLAG_NO_MOVE_ANIMATION = 0x40 (best effort)
+            runCatching {
+                val f = WindowManager.LayoutParams::class.java.getField("privateFlags")
+                f.setInt(this, f.getInt(this) or 0x40)
+            }
         }
     }
 
