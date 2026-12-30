@@ -15,7 +15,7 @@ android {
         minSdk = 29          // من أندرويد 10 — كل حاجة أحدث محمية بـ Build.VERSION.SDK_INT
         targetSdk = 35
         versionCode = 4
-        versionName = "1.3.0"
+        versionName = "1.3.1"
     }
 
     // مفتاح التوقيع: بيتعمل مرة واحدة بـ make_release.bat ويتحفظ في keystore.properties (مش بيترفع على GitHub)

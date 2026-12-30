@@ -94,6 +94,8 @@ app/src/main/java/com/mohamed/dynamicisland/
 
 **Mohamed Senna** — Egypt 🇪🇬
 
+Thanks to PJBee for the fix
+
 ## License
 
 [MIT](LICENSE)
