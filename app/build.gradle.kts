@@ -14,7 +14,7 @@ android {
         applicationId = "com.mohamed.dynamicisland"
         minSdk = 29          // من أندرويد 10 — كل حاجة أحدث محمية بـ Build.VERSION.SDK_INT
         targetSdk = 35
-        versionCode = 4
+        versionCode = 5
         versionName = "1.3.1"
     }
 
